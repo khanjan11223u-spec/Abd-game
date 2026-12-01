@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abd Game</title>
+<style>
+body{text-align:center;font-family:sans-serif;background:#b3e5fc}
+#bird{font-size:80px;position:relative;top:0;transition:0.3s}
+button{padding:15px 25px;font-size:20px;margin:10px;border-radius:10px;border:none;background:green;color:white}
+</style>
+</head>
+<body>
+<h1>🐦 Abd Game 🐦</h1>
+<div id="bird">🐦</div>
+<h2>Score: <span id="score">0</span></h2>
+<button onclick="jump()">JUMP 🕹️</button><br>
+<button onclick="downloadMusic()">DOWNLOAD MUSIC 🎶</button>
+<p id="status">Pehle Download Dabao, Phir Jump!</p>
+<audio id="player" src="game-sound.m4a"></audio>
+<script>
+let s=0;
+let downloaded=false;
+async function downloadMusic(){
+  document.getElementById('status').innerText='Downloading...';
+  let r=await fetch('game-sound.m4a');
+  let b=await r.blob();
+  let url=URL.createObjectURL(b);
+  document.getElementById('player').src=url;
+  downloaded=true;
+  document.getElementById('status').innerText='Ho Gaya! Ab Jump Dabao! Offline Bhi Chalega!';
+}
+function jump(){
+  if(!downloaded){alert('Pehle DOWNLOAD MUSIC Dabao!');return;}
+  s++;
+  document.getElementById('score').innerText=s;
+  let bird=document.getElementById('bird');
+  bird.style.top='-60px';
+  document.getElementById('player').currentTime=0;
+  document.getElementById('player').play();
+  setTimeout(()=>{bird.style.top='0px'},300);
+}
+</script>
+</body>
+  </html>
